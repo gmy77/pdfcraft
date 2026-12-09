@@ -1,7 +1,7 @@
 # Crea sul desktop la scorciatoia PDFCRAFT_TRADUTTORE verso l'exe compilato.
 $ErrorActionPreference = 'Stop'
-$exe = 'C:\Users\gimmy\repos\pdfcraft-it\target\release\pdfcraft.exe'
-if (-not (Test-Path $exe)) { throw "Manca $exe: compila prima con build-it.ps1" }
+$exe = 'C:\Users\gimmy\Apps\PdfCraft-Traduttore\pdfcraft.exe'
+if (-not (Test-Path $exe)) { throw "Manca ${exe}: copia prima l'exe compilato da target\release" }
 $desktop = [Environment]::GetFolderPath('Desktop')
 $lnk = Join-Path $desktop 'PDFCRAFT_TRADUTTORE.lnk'
 $w = New-Object -ComObject WScript.Shell
