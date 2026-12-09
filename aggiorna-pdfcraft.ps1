@@ -12,7 +12,6 @@ param(
     [switch]$NoBuild
 )
 $ErrorActionPreference = 'Stop'
-
 $repo    = 'C:\Users\gimmy\repos\pdfcraft-it'
 $i18n    = 'C:\Users\gimmy\repos\craft-i18n'
 $catalog = Join-Path $i18n 'locales\it\pdfcraft.tsv'
@@ -131,27 +130,16 @@ crates/ui-egui/src/canvas/selection.rs (pulsante + ramo Translate), apps/pdfcraf
     Write-Host "    ramo: feat/traduttore-$Tag   commit: $(git rev-parse --short HEAD)"
 
     # --- 4. cataloghi italiani ------------------------------------------------
+    # Il catalogo si riporta sempre a origin/main e poi si aggiungono solo le righe mancanti:
+    # niente branch locale da ribasare, niente doppioni quando upstream le avra'.
     Step 'Allineo i cataloghi italiani'
     Push-Location $i18n
     try {
-        git fetch origin --quiet
+        git fetch origin --quiet --force
+        git checkout -q -f -B main origin/main
         $rows = [System.IO.File]::ReadAllLines((Join-Path $repo 'translator-it.tsv'), [System.Text.Encoding]::UTF8)
-        $main = git show origin/main:locales/it/pdfcraft.tsv
-        $haveMain = @{}
-        foreach ($r in $main) { $c = $r -split "`t"; if ($c.Count -ge 2) { $haveMain[$c[1]] = $true } }
-        $missing = 0
-        foreach ($r in $rows) { $c = $r -split "`t"; if ($c.Count -ge 2 -and -not $haveMain.ContainsKey($c[1])) { $missing++ } }
-        if ($missing -eq 0) {
-            git checkout -q -B main origin/main
-            git branch -D it/traduttore-023 2>$null | Out-Null
-            Write-Host '    righe italiane gia'' upstream: niente commit locale'
-        } else {
-            Write-Host "    mancano $missing righe upstream: riallineo il branch locale"
-            git rebase origin/main 2>&1 | Select-Object -Last 3
-            if ($LASTEXITCODE -ne 0) { Die "Rebase di craft-i18n fermo: risolvi e lancia git rebase --continue in $i18n" }
-        }
         $added = Add-MissingRows $catalog $rows
-        if ($added -gt 0) { Write-Host "    aggiunte $added righe italiane" }
+        if ($added -gt 0) { Write-Host "    aggiunte $added righe italiane" } else { Write-Host '    righe italiane gia'' presenti' }
     } finally { Pop-Location }
 
     # --- 5. compilo -----------------------------------------------------------
