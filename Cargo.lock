@@ -6719,6 +6719,7 @@ dependencies = [
  "tempfile",
  "toml",
  "unicode-bidi",
+ "ureq",
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",

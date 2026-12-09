@@ -460,6 +460,7 @@ enum SelectionAction {
     Markup(comments::CommentTool),
     Replace,
     Copy,
+    Translate,
 }
 
 /// Edits that each add a page's part of something marked on a text selection, as one undo step:
@@ -559,12 +560,32 @@ pub(super) fn selection_bar(
         if IconButton::new(IconId::new("copy")).label(tl!("Copy")).enabled(can_copy).show(ui).clicked() {
             chosen = Some(SelectionAction::Copy);
         }
+        // Fork-only: the text leaves the app, so a document that forbids copying forbids this too.
+        // Select All of the whole document is left out: the window caps a selection at 20,000 characters.
+        let can_translate = can_copy && !session.all_text;
+        if IconButton::new(IconId::new("languages")).label(tl!("Translate")).enabled(can_translate).show(ui).clicked() {
+            chosen = Some(SelectionAction::Translate);
+        }
     });
     let Some(action) = chosen else { return false };
     if let SelectionAction::Copy = action {
         // Copying closes the bar but keeps the words selected, for ⌘C or a second action.
         session.actions_dismissed = Some(selection);
         return true;
+    }
+    if let SelectionAction::Translate = action {
+        // Fork-only, like Copy: the bar closes and the words stay selected. (Select All of the whole
+        // document leaves no selection to read here; its button is disabled.)
+        let text = {
+            let sizes = page_sizes(info);
+            let texts = session.doc_texts(rotation, &sizes);
+            selection.text(&texts).filter(|t| !t.is_empty())
+        };
+        if let Some(text) = text {
+            session.actions_dismissed = Some(selection);
+            session.translator.start(ui.ctx(), &text);
+        }
+        return false;
     }
     let marks = session.selection_quads(info, rotation);
     if marks.is_empty() {
@@ -602,6 +623,8 @@ pub(super) fn selection_bar(
         }
         // Copy is dispatched through the app after the view borrow ends.
         SelectionAction::Copy => {}
+        // Translate returned above, after reading the selection's text.
+        SelectionAction::Translate => {}
     }
     false
 }
