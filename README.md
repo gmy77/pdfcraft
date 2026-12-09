@@ -37,6 +37,21 @@ CRAFT_I18N_DIR=../craft-i18n cargo build -p pdfcraft --release
 
 Senza `CRAFT_I18N_DIR` l'interfaccia è solo in inglese. Le scritte italiane del traduttore vanno aggiunte a `locales/it/pdfcraft.tsv` del tuo checkout di craft-i18n (tredici righe, non ancora upstream): senza di esse la finestra *Traduzione* resta in inglese, il resto dell'app no. Il codice del traduttore è in [`crates/ui-egui/src/translate.rs`](crates/ui-egui/src/translate.rs).
 
+### Aggiornare il fork a una nuova versione / Updating the fork
+
+Con un `.patch` non si va lontano: i punti di aggancio cambiano da versione a versione. Il codice del
+traduttore invece è un modulo a sé (`translate.rs`, 329 righe, mai toccate dagli aggiornamenti) più sei
+agganci piccoli, e le scritte italiane stanno in `craft-i18n` (un altro repository, si aggiorna da solo).
+
+```
+powershell -ExecutionPolicy Bypass -File update-fork.ps1
+```
+
+Lo script prende l'ultimo tag ufficiale (o `-Tag v0.24.0`), crea un worktree nuovo, ci riapplica i
+commit del traduttore (`git log --grep "solo fork"`), riallinea `craft-i18n` e ricompila. Se salta un
+conflitto sono sempre gli stessi file: `lib.rs`, `Cargo.toml`, `canvas.rs` (campo, init, chiamata a
+`translate::show`), `canvas/selection.rs` (pulsante e ramo `Translate`), `main.rs`.
+
 Tutto ciò che segue è il README originale di PdfCraft. / Everything below is PdfCraft's original README.
 
 ---
