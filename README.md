@@ -7,7 +7,7 @@
 >
 > Come si usa al posto dell'originale:
 >
-> 1. **Compila questo ramo** (`feat/traduttore-0.23`, basato su PdfCraft 0.23.2): vedi [Compilare](#compilare-il-fork--building-the-fork) qui sotto.
+> 1. **Compila questo ramo** (`feat/traduttore-v0.23.2`, basato su PdfCraft 0.23.2): vedi [Compilare](#compilare-il-fork--building-the-fork) qui sotto.
 > 2. **Gli aggiornamenti automatici all'avvio sono tolti**: una versione ufficiale sostituirebbe questa e il pulsante *Traduci* sparirebbe. Da *Aiuto ▸ Controlla aggiornamenti* si può ancora controllare a mano.
 > 3. **Impostalo come lettore PDF predefinito** al posto dell'originale (Windows: clic destro su un PDF ▸ *Apri con* ▸ *Scegli un'altra app* ▸ il `pdfcraft.exe` compilato ▸ *Sempre*).
 >
@@ -20,7 +20,7 @@
 >
 > This is an **unofficial** fork of [storytold/pdfcraft](https://github.com/storytold/pdfcraft) that adds a **Translate** button to the text-selection bar: select some text (half a page is fine), press *Translate*, and the translation opens in a small window with a target-language picker, the detected source language and a copy button.
 >
-> To use it in place of the original: build this branch (`feat/traduttore-0.23`, based on PdfCraft 0.23.2), and set the built `pdfcraft.exe` as your default PDF reader. **The update check at start is removed**, because an official release would replace this build and its Translate button; *Help ▸ Check for updates* still works on request.
+> To use it in place of the original: build this branch (`feat/traduttore-v0.23.2`, based on PdfCraft 0.23.2), and set the built `pdfcraft.exe` as your default PDF reader. **The update check at start is removed**, because an official release would replace this build and its Translate button; *Help ▸ Check for updates* still works on request.
 >
 > This holds **until the translator lands in the original repository**: see [storytold/pdfcraft#4457](https://github.com/storytold/pdfcraft/pull/4457), where this code was offered too. Once it lands there, go back to the official build.
 >
@@ -29,7 +29,7 @@
 ### Compilare il fork / Building the fork
 
 ```
-git clone -b feat/traduttore-0.23 https://github.com/gmy77/pdfcraft
+git clone -b feat/traduttore-v0.23.2 https://github.com/gmy77/pdfcraft
 git clone https://github.com/storytold/craft-i18n
 cd craft-i18n && git checkout <the commit in pdfcraft/craft-i18n.rev> && cd ../pdfcraft
 CRAFT_I18N_DIR=../craft-i18n cargo build -p pdfcraft --release
