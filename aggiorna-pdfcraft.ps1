@@ -73,7 +73,7 @@ try {
         return
     }
     if ($current -eq $Tag -and (Test-Path $exe) -and -not $Force) {
-        Step "Gia'' aggiornato a $Tag (usa -Force per ricompilare)"
+        Step "Gia' aggiornato a $Tag (usa -Force per ricompilare)"
         return
     }
 
