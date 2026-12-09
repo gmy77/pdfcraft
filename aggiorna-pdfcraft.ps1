@@ -8,7 +8,8 @@
 param(
     [string]$Tag = '',
     [switch]$Force,
-    [switch]$OnlyCheck
+    [switch]$OnlyCheck,
+    [switch]$NoBuild
 )
 $ErrorActionPreference = 'Stop'
 
@@ -154,6 +155,10 @@ crates/ui-egui/src/canvas/selection.rs (pulsante + ramo Translate), apps/pdfcraf
     } finally { Pop-Location }
 
     # --- 5. compilo -----------------------------------------------------------
+    if ($NoBuild) {
+        Warn "-NoBuild: mi fermo qui. Per compilare e installare: cargo build --release -p pdfcraft"
+        return
+    }
     Step 'Compilo la release (puo'' volerci un po'')'
     $env:CRAFT_I18N_DIR = $i18n
     cargo build --release -p pdfcraft
