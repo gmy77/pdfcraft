@@ -62,6 +62,13 @@ crates/ui-egui/src/canvas/selection.rs (pulsante + ramo Translate), apps/pdfcraf
         $env:CRAFT_I18N_DIR = $i18n
         "Compilo: se fallisce, sistema gli errori e rilancia cargo build --release -p pdfcraft"
         cargo build --release -p pdfcraft 2>&1 | Select-Object -Last 5
+        $built = Join-Path $dir 'target\release\pdfcraft.exe'
+        if (Test-Path $built) {
+            $apps = 'C:\Users\gimmy\Apps\PdfCraft-Traduttore'
+            New-Item -ItemType Directory -Force -Path $apps | Out-Null
+            Copy-Item $built (Join-Path $apps 'pdfcraft.exe') -Force
+            "Exe aggiornato in $apps (la scorciatoia sul desktop punta li')"
+        }
     } finally { Pop-Location }
 } finally {
     Pop-Location
