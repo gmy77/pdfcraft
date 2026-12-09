@@ -44,13 +44,16 @@ traduttore invece è un modulo a sé (`translate.rs`, 329 righe, mai toccate dag
 agganci piccoli, e le scritte italiane stanno in `craft-i18n` (un altro repository, si aggiorna da solo).
 
 ```
-powershell -ExecutionPolicy Bypass -File update-fork.ps1
+powershell -ExecutionPolicy Bypass -File aggiorna-pdfcraft.ps1
 ```
 
-Lo script prende l'ultimo tag ufficiale (o `-Tag v0.24.0`), crea un worktree nuovo, ci riapplica i
-commit del traduttore (`git log --grep "solo fork"`), riallinea `craft-i18n` e ricompila. Se salta un
+Lo script cerca l'ultima release ufficiale (o usa `-Tag v0.24.0`), riapplica i commit del traduttore
+(`git log --grep "solo fork"`), allinea `craft-i18n`, aggiunge le righe italiane che mancano, ricompila
+e aggiorna l'exe in `C:\Users\gimmy\Apps\PdfCraft-Traduttore` con la scorciatoia sul desktop. Opzioni:
+`-OnlyCheck` (solo confronto versioni), `-Force` (ricompila anche senza novità). Se salta un
 conflitto sono sempre gli stessi file: `lib.rs`, `Cargo.toml`, `canvas.rs` (campo, init, chiamata a
-`translate::show`), `canvas/selection.rs` (pulsante e ramo `Translate`), `main.rs`.
+`translate::show`), `canvas/selection.rs` (pulsante e ramo `Translate`), `main.rs`; lo script elenca
+i comandi da lanciare a mano dopo averli sistemati.
 
 Tutto ciò che segue è il README originale di PdfCraft. / Everything below is PdfCraft's original README.
 
