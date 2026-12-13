@@ -1,9 +1,11 @@
 # ⚠️ PdfCraft + Traduttore — fork non ufficiale / unofficial fork
 
+**Aggiornamento fork, 13 dicembre 2026 — PdfCraft 0.23.2:** regolazione della dimensione del testo tradotto e barra della selezione più grande.
+
 > [!IMPORTANT]
 > **ITALIANO — PdfCraft, per il momento, non ha un traduttore. Per il momento la soluzione è questa.**
 >
-> Questo è un fork **non ufficiale** di [storytold/pdfcraft](https://github.com/storytold/pdfcraft) che aggiunge il pulsante **Traduci** alla barra che compare quando selezioni del testo: selezioni anche solo mezza pagina, premi *Traduci* e la traduzione appare in una finestrella, con scelta della lingua, lingua d'origine rilevata e copia.
+> Questo è un fork **non ufficiale** di [storytold/pdfcraft](https://github.com/storytold/pdfcraft) che aggiunge il pulsante **Traduci** alla barra che compare quando selezioni del testo: selezioni anche solo mezza pagina, premi *Traduci* e la traduzione appare in una finestrella, con scelta della lingua, lingua d'origine rilevata, copia e pulsanti **A− / A+** per regolare la dimensione del testo. La barra della selezione ha pulsanti più grandi.
 >
 > Come si usa al posto dell'originale:
 >
@@ -18,7 +20,7 @@
 > [!IMPORTANT]
 > **ENGLISH — PdfCraft has no translator yet. For now, this is the workaround.**
 >
-> This is an **unofficial** fork of [storytold/pdfcraft](https://github.com/storytold/pdfcraft) that adds a **Translate** button to the text-selection bar: select some text (half a page is fine), press *Translate*, and the translation opens in a small window with a target-language picker, the detected source language and a copy button.
+> This is an **unofficial** fork of [storytold/pdfcraft](https://github.com/storytold/pdfcraft) that adds a **Translate** button to the text-selection bar: select some text (half a page is fine), press *Translate*, and the translation opens in a window with a target-language picker, detected source language, copy and **A− / A+** font size controls. The selection bar also has larger buttons.
 >
 > To use it in place of the original: build this branch (`feat/traduttore-v0.23.2`, based on PdfCraft 0.23.2), and set the built `pdfcraft.exe` as your default PDF reader. **The update check at start is removed**, because an official release would replace this build and its Translate button; *Help ▸ Check for updates* still works on request.
 >

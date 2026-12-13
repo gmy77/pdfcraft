@@ -10,6 +10,10 @@ use std::sync::mpsc::{Receiver, TryRecvError};
 const MAX_CHARS: usize = 20_000;
 /// Characters per request; the endpoint refuses much longer bodies.
 const CHUNK_CHARS: usize = 4_500;
+const DEFAULT_FONT_SIZE: f32 = 16.0;
+const MIN_FONT_SIZE: f32 = 12.0;
+const MAX_FONT_SIZE: f32 = 30.0;
+const FONT_STEP: f32 = 2.0;
 
 /// Target languages offered: (code, native name). The first one is the default.
 const LANGUAGES: &[(&str, &str)] = &[
@@ -49,12 +53,13 @@ pub(crate) struct Translator {
     source: String,
     truncated: bool,
     target: usize,
+    font_size: f32,
     state: State,
 }
 
 impl Default for Translator {
     fn default() -> Self {
-        Self { open: false, source: String::new(), truncated: false, target: 0, state: State::Idle }
+        Self { open: false, source: String::new(), truncated: false, target: 0, font_size: DEFAULT_FONT_SIZE, state: State::Idle }
     }
 }
 
@@ -66,6 +71,9 @@ impl Translator {
             && let Some(i) = LANGUAGES.iter().position(|(c, _)| *c == code)
         {
             self.target = i;
+        }
+        if let Some(size) = ctx.data_mut(|d| d.get_persisted::<f32>(font_size_id())) {
+            self.font_size = size.clamp(MIN_FONT_SIZE, MAX_FONT_SIZE);
         }
         let (source, truncated) = cap(text.trim(), MAX_CHARS);
         self.source = source;
@@ -101,6 +109,10 @@ impl Translator {
 /// Where egui's persisted memory keeps the target language's code.
 fn target_id() -> egui::Id {
     egui::Id::unique("translate-target-language")
+}
+
+fn font_size_id() -> egui::Id {
+    egui::Id::unique("translate-font-size")
 }
 
 /// Draw the translation window, if it is open.
@@ -150,9 +162,26 @@ pub(crate) fn show(ctx: &egui::Context, id: egui::Id, tr: &mut Translator) {
                 if let Some(lang) = &done.detected {
                     ui.weak(format!("{} {lang}", tl!("Detected language:")));
                 }
+                ui.horizontal(|ui| {
+                    let smaller = ui
+                        .add_enabled(tr.font_size > MIN_FONT_SIZE, egui::Button::new("A−").min_size(egui::vec2(36.0, 30.0)))
+                        .on_hover_text(tl!("Decrease font size"));
+                    let larger = ui
+                        .add_enabled(tr.font_size < MAX_FONT_SIZE, egui::Button::new("A+").min_size(egui::vec2(36.0, 30.0)))
+                        .on_hover_text(tl!("Increase font size"));
+                    if smaller.clicked() || larger.clicked() {
+                        tr.font_size = (tr.font_size + if larger.clicked() { FONT_STEP } else { -FONT_STEP }).clamp(MIN_FONT_SIZE, MAX_FONT_SIZE);
+                        ui.ctx().data_mut(|d| d.insert_persisted(font_size_id(), tr.font_size));
+                    }
+                    ui.weak(format!("{} pt", tr.font_size as u32));
+                });
                 egui::ScrollArea::vertical().id_salt(id.with("text")).max_height((ui.available_height() - 36.0).max(80.0)).show(ui, |ui| {
                     // A read-only TextEdit, so the reader can select part of the translation.
-                    ui.add(egui::TextEdit::multiline(&mut done.text.as_str()).desired_width(f32::INFINITY));
+                    ui.add(
+                        egui::TextEdit::multiline(&mut done.text.as_str())
+                            .font(egui::FontId::proportional(tr.font_size))
+                            .desired_width(f32::INFINITY),
+                    );
                 });
                 if ui.button(tl!("Copy translation")).clicked() {
                     ui.ctx().copy_text(done.text.clone());
